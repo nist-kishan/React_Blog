@@ -2,25 +2,94 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    color: white;
+}
+
+:root {
+    --bg: #070b14;
+    --bg-elev-1: #0b1220;
+    --bg-elev-2: #0f172a;
+    --text: #e5e7eb;
+    --text-muted: rgba(229, 231, 235, 0.78);
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --accent: #60a5fa;
+    --accent-strong: #3b82f6;
+    --accent-glow: rgba(96, 165, 250, 0.35);
+
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.45);
+    --shadow-glow: 0 0 0 4px rgba(96, 165, 250, 0.18);
+
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur-1: 140ms;
+    --dur-2: 220ms;
 }
 
 html,
 body {
-    background-size: cover;
     width: 100%;
     height: 100%;
-    overflow-x: hidden;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background: rgb(29, 103, 170);
-    background: -moz-linear-gradient(49deg, rgba(29, 103, 170, 0.867816091954023) 0%, rgba(38, 56, 71, 1) 50%, rgba(39, 50, 60, 1) 67%, rgba(35, 32, 32, 0.6778361002604167) 100%);
-    background: -webkit-linear-gradient(49deg, rgba(29, 103, 170, 0.867816091954023) 0%, rgba(38, 56, 71, 1) 50%, rgba(39, 50, 60, 1) 67%, rgba(35, 32, 32, 0.6778361002604167) 100%);
-    background: linear-gradient(49deg, rgba(29, 103, 170, 0.867816091954023) 0%, rgba(38, 56, 71, 1) 50%, rgba(39, 50, 60, 1) 67%, rgba(35, 32, 32, 0.6778361002604167) 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#1d67aa", endColorstr="#232020", GradientType=1);
-    color: #333;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    font-size: 18px;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(1200px 600px at 20% 0%, rgba(96, 165, 250, 0.14), transparent 60%),
+        radial-gradient(900px 500px at 80% 10%, rgba(59, 130, 246, 0.12), transparent 65%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.appShell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+}
+
+.appMain {
+    width: 100%;
+    max-width: min(80vw, 1280px);
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+    flex: 1;
+}
+
+@media (max-width: 900px) {
+    body {
+        font-size: 16px;
+    }
+
+    .appMain {
+        max-width: 100vw;
+    }
+}
+
+a {
+    color: inherit;
+}
+
+a:visited {
+    color: inherit;
+}
+
+a:hover {
+    text-decoration: underline;
 }

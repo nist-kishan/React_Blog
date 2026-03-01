@@ -1,8 +1,10 @@
 import React from 'react'
+import "../css/rules.css";
 
 export default function rules() {
     return (
         <>
+            <div className="legalPage">
             <header>
                 <h1>Terms and Conditions</h1>
             </header>
@@ -117,6 +119,7 @@ export default function rules() {
             <footer>
                 <p>&copy; 2024 Your Company. All Rights Reserved.</p>
             </footer>
+            </div>
         </>
     )
 }

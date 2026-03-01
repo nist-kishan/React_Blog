@@ -24,7 +24,7 @@ export default function ReadBlog() {
   }
   
     return (
-        <article>
+        <article className={readBlogStyle.article}>
             <div className={readBlogStyle.blurBackground}>
                 <img src={`https://flagsapi.com/${selectedBlog.author.countryCode}/flat/64.png`}
                     alt="Country Flag"

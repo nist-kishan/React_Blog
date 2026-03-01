@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useRef } from 'react'
 import homeStyle from "../css/home.module.css"
 import RecentCard from '../UI/RecentCard'
 import { useNavigate } from 'react-router-dom'
@@ -21,7 +21,7 @@ export default function Home() {
 
     return (
         <>
-            <section>
+            <section className={homeStyle.section}>
                 <div className={homeStyle.createBlog}>
                     <p className={homeStyle.initPara}>
                         Are you interested in writing a blog?<br />
@@ -41,7 +41,7 @@ export default function Home() {
                 </div>
             </section>
 
-            <section className={homeStyle.block3}>
+            <section className={homeStyle.section}>
                 <div className={homeStyle.recentBlog}>
                     <div className={homeStyle.containerBox}>
                         <h2>Recent Blog</h2>
