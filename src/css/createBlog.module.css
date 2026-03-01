@@ -1,56 +1,72 @@
-article {
+.article {
     margin: 20px auto;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 10px 10px 2px rgba(0, 0, 0, 0.1);
-    max-width: 800px;
-    background: rgb(0, 0, 0);
-    background: -moz-linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(1, 1, 1, 0.7859195402298851) 20%, rgba(39, 50, 60, 1) 67%, rgba(35, 32, 32, 0.6778361002604167) 100%);
-    background: -webkit-linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(1, 1, 1, 0.7859195402298851) 20%, rgba(39, 50, 60, 1) 67%, rgba(35, 32, 32, 0.6778361002604167) 100%);
-    background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(1, 1, 1, 0.7859195402298851) 20%, rgba(39, 50, 60, 1) 67%, rgba(35, 32, 32, 0.6778361002604167) 100%);
-    filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#000000", endColorstr="#232020", GradientType=1);
+    padding: 24px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+
+    max-width: 900px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 
-.PersonDetails {
+.article:hover {
+    transform: translateY(-1px);
+    border-color: rgba(96, 165, 250, 0.28);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.58);
+}
+
+.article .PersonDetails {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
 }
 
-.userDetails {
+.article .userDetails {
     flex-grow: 1;
 }
 
-.userDetails div {
+.article .userDetails div {
     margin-bottom: 10px;
 }
 
-label {
-    font-weight: bold;
+.article label {
+    font-weight: 700;
     display: block;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
+    color: rgba(229, 231, 235, 0.85);
 }
 
-input[type="text"],
-input[type="email"],
-select,
-textarea {
-    background-color: rgb(44, 42, 42);
+.article input[type="text"],
+.article input[type="email"],
+.article select,
+.article textarea {
+    background-color: rgba(255, 255, 255, 0.06);
     width: 100%;
-    padding: 10px;
+    padding: 10px 12px;
     margin-bottom: 10px;
-    border: 1px solid #2f2e2e;
-    border-radius: 5px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
     box-sizing: border-box;
-    font-size: 1em;
+    font-size: 1rem;
+    outline: none;
+    color: #e5e7eb;
 }
 
-textarea {
+.article input[type="text"]:focus,
+.article input[type="email"]:focus,
+.article select:focus,
+.article textarea:focus {
+    border-color: rgba(96, 165, 250, 0.65);
+    box-shadow: var(--shadow-glow);
+}
+
+.article textarea {
     resize: none;
 }
 
-.userCountry img {
+.article .userCountry img {
     object-fit: cover;
     vertical-align: middle;
     margin: 5px;
@@ -59,11 +75,7 @@ textarea {
     height: 50px;
 }
 
-.countryCode {
-    display: flex;
-}
-
-.writerImage {
+.article .writerImage {
     margin-left: 40px;
     height: 250px;
     width: 250px;
@@ -71,7 +83,7 @@ textarea {
     border-radius: 10px;
 }
 
-.writerImage img {
+.article .writerImage img {
     border-radius: 50%;
     object-fit: cover;
     width: 110px;
@@ -81,130 +93,128 @@ textarea {
     margin: 10px auto;
 }
 
-input[type="file"] {
+.article input[type="file"] {
     display: none;
 }
 
-.customFileUpload {
+.article .customFileUpload {
     margin-top: 30px;
     text-align: center;
-    border: 2px solid #020202;
+    border: 1px solid var(--border-strong);
     display: inline-block;
     padding: 10px 20px;
     cursor: pointer;
     transition: all 0.3s ease;
-    background-color: #191a1b;
+    background: linear-gradient(180deg, var(--accent), var(--accent-strong));
     color: #ffffff;
-    border-radius: 5px;
+    border-radius: 12px;
     font-size: 1em;
 }
 
-.customFileUpload:hover {
-    background-color: #a1a5a9;
-    color: #000000;
+.article .customFileUpload:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 44px rgba(59, 130, 246, 0.28);
+    color: #ffffff;
 }
 
-.customFileUpload input[type="file"] {
+.article .customFileUpload input[type="file"] {
     display: none;
 }
 
-.image-preview {
-    margin-top: 20px;
-}
-
-.blogDeltail,
-.blogInfo,
-.blogBody {
+.article .blogDeltail,
+.article .blogInfo,
+.article .blogBody {
     margin-bottom: 20px;
 }
 
-.blogDeltail label,
-.blogInfo label {
+.article .blogDeltail label,
+.article .blogInfo label {
     font-weight: bold;
 }
 
-#heading,
-#description,
-#blogContent {
+.article #heading,
+.article #description,
+.article #blogContent {
     width: 100%;
-    padding: 10px;
-    border: 1px solid #292929;
-    border-radius: 5px;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
 }
 
-#heading {
+.article #heading {
     height: 50px;
 }
 
-#description {
+.article #description {
     height: 100px;
 }
 
-#blogContent {
+.article #blogContent {
     height: 200px;
 }
 
-.btn {
+.article .btn {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
 
-.rule1,
-.rule2 {
+.article .rule1,
+.article .rule2 {
     display: flex;
     flex-direction: row;
 }
 
-#labelrules,
-#labelDecision {
+.article #labelrules,
+.article #labelDecision {
     margin-top: 10px;
 }
 
-.btn input[type="checkbox"] {
+.article .btn input[type="checkbox"] {
     margin-right: 10px;
 }
 
-.btn label {
+.article .btn label {
     margin-bottom: 10px;
 }
 
-.btn button {
+.article .btn button {
     margin: 10px;
     padding: 10px 20px;
-    background-color: #101010;
-    color: #f8f8f8;
+    background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+    color: #ffffff;
     border: none;
-    border-radius: 5px;
+    border-radius: 12px;
     cursor: pointer;
     font-size: 1em;
     width: 100%;
+    font-weight: 700;
 }
 
-.btn button:hover {
-    background-color: #c8c9cb;
-    color: #000000;
+.article .btn button:hover {
+    background: linear-gradient(180deg, var(--accent-strong), #2563eb);
+    color: #ffffff;
 }
 
-.msg {
+.article .msg {
     text-align: center;
     font-size: large;
-    color: rgb(44, 44, 45);
+    color: rgba(229, 231, 235, 0.85);
     box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.1);
 }
 
 @media (max-width: 600px) {
-    .PersonDetails {
+    .article .PersonDetails {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .writerImage {
+    .article .writerImage {
         margin-top: 20px;
         text-align: center;
     }
 
-    article {
+    .article {
         width: 90%;
     }
 }

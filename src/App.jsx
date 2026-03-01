@@ -8,20 +8,28 @@ import Category from './pages/Category';
 import Contact from './pages/Contact';
 import { CreateBlog } from './pages/CreateBlog';
 import ReadBlog from './pages/ReadBlog';
+import Privacy from './UI/privacy';
+import Rules from './UI/rules';
 function App() {
   return (
     <>
       <Router>
-        <HeaderUI />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/category" element={<Category />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/createBlog" element={<CreateBlog />} />
-          <Route path="/readBlog/:_id" element={<ReadBlog />} />
-        </Routes>
-        <FooterUI />
+        <div className="appShell">
+          <HeaderUI />
+          <main className="appMain">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/category" element={<Category />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/createBlog" element={<CreateBlog />} />
+              <Route path="/readBlog/:_id" element={<ReadBlog />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/rules" element={<Rules />} />
+            </Routes>
+          </main>
+          <FooterUI />
+        </div>
       </Router>
     </>
   )

@@ -6,8 +6,8 @@ import headerUIStyle from "../css/headerUI.module.css";
 
 export default function HeaderUI() {
   const navigate = useNavigate();
-  const [isVisible, setIsVisible] = useState();
-  const [isMenu, setIsMenu] = useState();
+  const [isVisible, setIsVisible] = useState(false);
+  const [isMenu, setIsMenu] = useState(true);
 
   useEffect(()=>{
     if(window.innerWidth<=600){
@@ -30,7 +30,7 @@ export default function HeaderUI() {
   };
 
   return (
-    <header>
+    <header className={headerUIStyle.header}>
       <div className={headerUIStyle.logo}>
         <p>MyBlog (:) KISHAN</p>
       </div>

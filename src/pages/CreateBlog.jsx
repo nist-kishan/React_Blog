@@ -68,7 +68,7 @@ export function CreateBlog() {
 
     return (
         <>
-            <article>
+            <article className={createBlogStyle.article}>
                 <form encType="multipart/form-data" onSubmit={handleBlog}>
                     <div className={createBlogStyle.PersonDetails}>
                         <div className={createBlogStyle.userDetails}>

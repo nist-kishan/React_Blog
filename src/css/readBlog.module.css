@@ -1,91 +1,105 @@
-article {
+.article {
     margin: 20px auto;
-    padding: 20px;
-    border-radius: 5px;
-    max-width: 800px;
+    padding: 24px;
+    border-radius: 16px;
+    max-width: 900px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    transition: transform var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
 }
 
-.blurBackground {
+.article:hover {
+    transform: translateY(-1px);
+    border-color: rgba(96, 165, 250, 0.28);
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.58);
+}
+
+.article .blurBackground {
     position: relative;
 }
 
-.countryImage {
+.article .countryImage {
     position: absolute;
     width: 100%;
     height: 100%;
-    filter: blur(5px);
+    filter: blur(14px);
     z-index: -1;
+    opacity: 0.2;
 }
 
-.PersonDetails {
-    background-color: transparent;
+.article .PersonDetails {
+    background-color: rgba(11, 18, 32, 0.55);
     display: flex;
     align-items: center;
     justify-content: center;
     margin-bottom: 20px;
-    padding: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
 }
 
-.writerImage img {
+.article .writerImage img {
     border-radius: 10px;
     height: 150px;
     width: 120px;
     margin-right: 30px;
     background-size: cover;
-    border: #fff7f7 2px solid;
+    border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.userDetails {
+.article .userDetails {
     display: flex;
     flex-direction: column;
 }
 
-.userDetails * {
+.article .userDetails * {
     padding-bottom: 10px;
+    color: rgba(229, 231, 235, 0.85);
 }
 
-.blogCategory,
-.PersonDetails,
-.blogInfo {
-    border-bottom: 2px white solid;
-    ;
+.article .blogCategory,
+.article .PersonDetails,
+.article .blogInfo {
+    border-bottom: none;
 }
 
-.blogInfo {
+.article .blogInfo {
     display: flex;
     justify-content: space-between;
     padding: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 16px;
 }
 
-.content {
+.article .content {
     margin: 10px;
 }
 
-.contentIndentation {
-    word-spacing: 1.5;
-    color: red;
+.article .contentIndentation {
+    word-spacing: 1.1;
+    color: rgba(229, 231, 235, 0.85);
     word-wrap: break-word;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.95rem;
 }
 
-
-
 @media (max-width: 600px) {
-    .blogInfo {
+    .article .blogInfo {
         display: flex;
         flex-direction: column;
         padding-top: 0px;
     }
 
-    .blogInfo * {
+    .article .blogInfo * {
         padding-bottom: 10px;
     }
 
-    .contentIndentation {
-        white-space: pre-wrap;
-        word-spacing: 1.5;
+    .article .contentIndentation {
         padding: 10px;
-        color: red;
+        color: rgba(229, 231, 235, 0.85);
         word-wrap: break-word;
-        overflow-x: scroll;
+        overflow-x: auto;
     }
 }
