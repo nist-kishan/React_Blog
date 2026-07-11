@@ -1,150 +1,182 @@
-import React, { useEffect } from 'react'
-import { useState } from 'react';
-import createBlogStyle from "../css/createBlog.module.css"
+import { useEffect, useState } from 'react';
 import { useData } from '../useContext/DataContext';
+import { useAuth } from '../useContext/AuthContext';
+import SpatialCard from '../components/ui/SpatialCard';
+import PageHero from '../components/ui/PageHero';
+import {
+  avatarClass,
+  chipClass,
+  dividerClass,
+  eyebrowClass,
+  fieldClass,
+  labelClass,
+  linkClass,
+  messageBoxClass,
+  pageStackClass,
+  primaryButtonClass,
+  secondaryButtonClass,
+} from '../constants/theme';
+
 export function CreateBlog() {
-    const [selectedCountryCode, setSelectedCountryCode] = useState('IN');
-    const [selectedImage, SetSelectedImage] = useState('./images/male.jpg');
-    const [countryName, setCountryName] = useState([]);
-    const [blogCategories, setBlogCategories] = useState([])
-    const { allBlog } = useData();
+  const [selectedCountryCode, setSelectedCountryCode] = useState('IN');
+  const [selectedImage, setSelectedImage] = useState('/images/male.jpg');
+  const [countryName, setCountryName] = useState([]);
+  const [blogCategories, setBlogCategories] = useState([]);
+  const [message, setMessage] = useState('');
+  const { setAllBlog } = useData();
+  const { currentUser } = useAuth();
 
-    useEffect(() => {
-        fetch("./data/countryFlag.json")
-            .then((response) => response.json())
-            .then((data) => {
-                setCountryName(data)
-            })
-            .catch((e) => console.log(e))
-    }, [])
+  useEffect(() => {
+    fetch('./data/countryFlag.json')
+      .then((response) => response.json())
+      .then((data) => setCountryName(data))
+      .catch((error) => console.error(error));
+  }, []);
 
-    useEffect(() => {
-        fetch("./data/Category.json")
-            .then((response) => response.json())
-            .then((data) => {
-                setBlogCategories(data.categoryOption)
-            })
-            .catch((e) => console.log(e))
-    }, [])
+  useEffect(() => {
+    fetch('./data/Category.json')
+      .then((response) => response.json())
+      .then((data) => setBlogCategories(data.categoryOption))
+      .catch((error) => console.error(error));
+  }, []);
 
-    const handleImage = (event) => {
-        const file = event.target.files[0];
-        if (file) {
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                SetSelectedImage(e.target.result);
-            };
-            reader.readAsDataURL(file);
-        }
+  const handleImage = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) {
+      return;
     }
 
-    const handleCountryChange = (event) => {
-        setSelectedCountryCode(event.target.value);
+    const reader = new FileReader();
+    reader.onload = (loadEvent) => setSelectedImage(loadEvent.target.result);
+    reader.readAsDataURL(file);
+  };
+
+  const handleBlog = (event) => {
+    event.preventDefault();
+    const submittedData = new FormData(event.currentTarget);
+    const now = new Date();
+    const formattedDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    const newBlog = {
+      _id: `${Date.now()}`,
+      heading: submittedData.get('heading'),
+      description: submittedData.get('description'),
+      category: submittedData.get('category'),
+      content: submittedData.get('content'),
+      date: formattedDate,
+      readMore: 'https://example.com/top-10-travel-destinations-2025',
+      author: {
+        name: currentUser.name,
+        email: currentUser.email,
+        qualification: submittedData.get('qualification'),
+        image: selectedImage,
+        countryCode: selectedCountryCode,
+      },
     };
 
-    const handleBlog = (e) => {
-        e.preventDefault();
-        console.log("clicked")
-        const now = new Date();
+    setAllBlog((blogs) => [newBlog, ...blogs]);
+    setSelectedImage('/images/male.jpg');
+    event.target.reset();
+    setMessage('Blog added in this React session. Static JSON files are unchanged.');
+  };
 
-        const formattedDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} `;
-        const formData = {
-            heading: e.target[6].value,
-            description: e.target[7].value,
-            category: e.target[5].value,
-            content: e.target[8].value,
-            date: formattedDate,
-            readMore: "https://example.com/top-10-travel-destinations-2025",
-            author: {
-                name: e.target[0].value,
-                email: e.target[1].value,
-                qualification: e.target[2].value,
-                image: selectedImage,
-                countryCode: selectedCountryCode,
-            }
-        };
-        allBlog.push(formData)
-    }
+  return (
+    <div className={pageStackClass}>
+      <PageHero
+        eyebrow="Author workspace"
+        title="Publish a new story."
+        description="Fill in the details below. Your post appears immediately in the session library."
+      />
 
-    return (
-        <>
-            <article className={createBlogStyle.article}>
-                <form encType="multipart/form-data" onSubmit={handleBlog}>
-                    <div className={createBlogStyle.PersonDetails}>
-                        <div className={createBlogStyle.userDetails}>
-                            <div className={createBlogStyle.userName}>
-                                <label>Full Name</label>
-                                <input type="text" placeholder="Name your name" required />
-                            </div>
-                            <div className={createBlogStyle.email}>
-                                <label>Email</label>
-                                <input type="email" placeholder="email" required />
-                            </div>
-                            <div className={createBlogStyle.userStatus}>
-                                <label>Qualification</label>
-                                <input type="text" placeholder={createBlogStyle.Qualification} required />
-                            </div>
-                            <div className={createBlogStyle.userCountry}>
-                                <label>Country</label>
-                                <div className={createBlogStyle.countryCode}>
-                                    <img src={`https://flagsapi.com/${selectedCountryCode}/flat/64.png`} alt="Country Flag" id="flagImg" />
-                                    <select value={selectedCountryCode} onChange={handleCountryChange}>
-                                        {Object.values(countryName).map((country, index) => (
-                                            <option key={index} value={country.code}>
-                                                {country.name}
-                                            </option>
-                                        ))}
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div className={createBlogStyle.writerImage}>
-                            <img src={selectedImage} alt="profile Picture" id={createBlogStyle.setImage} />
-                            <label htmlFor="upload" className={createBlogStyle.customFileUpload}>Upload Image</label>
-                            <input type="file" id="upload" placeholder="Upload" accept="image/*" onChange={handleImage} />
-                        </div>
-                    </div>
-                    <div className={createBlogStyle.blogDetail}>
-                        <div className={createBlogStyle.blogCategory}>
-                            <label>Category</label>
-                            <select name="category" id={createBlogStyle.categories} required>
-                                {blogCategories.map((Categories, index) => (
-                                    <option key={index} value={Categories}>{Categories}</option>
-                                ))}
-                            </select>
-                        </div>
-                        <div className={createBlogStyle.blogInfo} id={createBlogStyle.blogHeading}>
-                            <label>Heading of Your Blog</label>
-                            <textarea id={createBlogStyle.heading} name='heading' placeholder="Heading of your Blog" maxLength="150"
-                                required></textarea>
-                        </div>
-                        <div className={createBlogStyle.blogInfo} id={createBlogStyle.blogDescription}>
-                            <label>Description</label>
-                            <textarea id={createBlogStyle.description} placeholder="short description of your blog in 200 words.." maxLength="300" required></textarea>
-                        </div>
-                    </div>
-                    <div className={createBlogStyle.blogBody}>
-                        <label>Content</label>
-                        <textarea id={createBlogStyle.blogContent} placeholder="Describe your blog without any word limitations" required></textarea>
-                    </div>
-                    <div className={createBlogStyle.btn}>
-                        <div className={createBlogStyle.rulescheck}>
-                            <div className={createBlogStyle.rule1}>
-                                <input type="checkbox" id={createBlogStyle.rules} required />
-                                <label htmlFor="rules" id={createBlogStyle.labelrules}>Please read the <a href="/rules">terms and condition</a>
-                                    before posting your blog</label>
-                            </div>
-                            <div className={createBlogStyle.rule2}>
-                                <input type="checkbox" id={createBlogStyle.decision} required />
-                                <label htmlFor="decision" id={createBlogStyle.labelDecision}>Do you want to post this blog</label>
-                            </div>
-                        </div>
-                        <button type="submit">Post</button>
-                    </div>
-                </form>
-            </article>
-        </>
-    )
+      <SpatialCard className="mx-auto max-w-4xl p-8 sm:p-10">
+        <form encType="multipart/form-data" onSubmit={handleBlog}>
+          <div className="mb-6 grid gap-8 md:grid-cols-[1fr_240px]">
+            <div className="grid gap-5">
+              <div className={chipClass}>
+                <p className={eyebrowClass}>Posting as</p>
+                <strong className="text-[var(--color-ink)]">{currentUser.name}</strong>
+                <span className="text-muted">
+                  {currentUser.email} · {currentUser.role}
+                </span>
+              </div>
+
+              <div>
+                <label className={labelClass}>Qualification</label>
+                <input className={`${fieldClass} mt-1`} type="text" name="qualification" placeholder="Your qualification" required />
+              </div>
+
+              <div>
+                <label className={labelClass}>Country</label>
+                <div className="mt-1 flex items-center gap-3">
+                  <img
+                    src={`https://flagsapi.com/${selectedCountryCode}/flat/64.png`}
+                    alt="Country flag"
+                    className="h-10 w-10 object-contain"
+                  />
+                  <select
+                    className={fieldClass}
+                    value={selectedCountryCode}
+                    onChange={(event) => setSelectedCountryCode(event.target.value)}
+                  >
+                    {Object.values(countryName).map((country) => (
+                      <option key={country.code} value={country.code}>{country.name}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className={`rounded-2xl border ${dividerClass} p-6 text-center`}>
+              <img
+                src={selectedImage}
+                alt="Profile"
+                className={`${avatarClass} mx-auto mb-5 h-28 w-28`}
+              />
+              <label htmlFor="upload" className={`${secondaryButtonClass} cursor-pointer`}>Upload Image</label>
+              <input className="hidden" type="file" id="upload" name="image" accept="image/*" onChange={handleImage} />
+            </div>
+          </div>
+
+          <div className="grid gap-5">
+            <div>
+              <label className={labelClass}>Category</label>
+              <select className={`${fieldClass} mt-1`} name="category" required>
+                {blogCategories.map((category) => (
+                  <option key={category} value={category}>{category}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className={labelClass}>Heading of Your Blog</label>
+              <textarea className={`${fieldClass} mt-1 min-h-16`} name="heading" placeholder="Heading" maxLength="150" required />
+            </div>
+
+            <div>
+              <label className={labelClass}>Description</label>
+              <textarea className={`${fieldClass} mt-1 min-h-28`} name="description" placeholder="Short description" maxLength="300" required />
+            </div>
+
+            <div>
+              <label className={labelClass}>Content</label>
+              <textarea className={`${fieldClass} mt-1 min-h-56`} name="content" placeholder="Full blog content" required />
+            </div>
+          </div>
+
+          <div className="mt-6 grid gap-4">
+            <label className={`flex items-start gap-3 ${labelClass}`}>
+              <input className="mt-1 accent-[var(--color-forest)]" type="checkbox" required />
+              <span>Please read the <a className={linkClass} href="/rules">terms and conditions</a> before posting.</span>
+            </label>
+            <label className={`flex items-start gap-3 ${labelClass}`}>
+              <input className="mt-1 accent-[var(--color-forest)]" type="checkbox" required />
+              <span>Confirm you want to publish this blog.</span>
+            </label>
+            {message && <p className={messageBoxClass}>{message}</p>}
+            <button className={primaryButtonClass} type="submit">Post</button>
+          </div>
+        </form>
+      </SpatialCard>
+    </div>
+  );
 }
-
-

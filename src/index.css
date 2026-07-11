@@ -1,95 +1,108 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f5f1ea;
+  --color-forest: #064e3b;
+  --color-ink: #1a1a1a;
+  --color-surface: #ffffff;
+  --font-display: "Segoe UI", system-ui, sans-serif;
 }
 
 :root {
-    --bg: #070b14;
-    --bg-elev-1: #0b1220;
-    --bg-elev-2: #0f172a;
-    --text: #e5e7eb;
-    --text-muted: rgba(229, 231, 235, 0.78);
-    --border: rgba(255, 255, 255, 0.10);
-    --border-strong: rgba(255, 255, 255, 0.16);
-    --accent: #60a5fa;
-    --accent-strong: #3b82f6;
-    --accent-glow: rgba(96, 165, 250, 0.35);
-
-    --radius-sm: 12px;
-    --radius-md: 16px;
-    --radius-lg: 22px;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-    --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.45);
-    --shadow-glow: 0 0 0 4px rgba(96, 165, 250, 0.18);
-
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --dur-1: 140ms;
-    --dur-2: 220ms;
+  color-scheme: light;
 }
 
-html,
-body {
-    width: 100%;
-    height: 100%;
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
-    font-size: 18px;
-    overflow-x: hidden;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.5;
-    min-height: 100vh;
-    position: relative;
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-display);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
 }
 
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(1200px 600px at 20% 0%, rgba(96, 165, 250, 0.14), transparent 60%),
-        radial-gradient(900px 500px at 80% 10%, rgba(59, 130, 246, 0.12), transparent 65%);
-    pointer-events: none;
-    z-index: -1;
+::selection {
+  background: color-mix(in srgb, var(--color-forest) 25%, transparent);
+  color: var(--color-ink);
 }
 
-.appShell {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    background: transparent;
+.text-muted {
+  color: color-mix(in srgb, var(--color-ink) 68%, transparent);
 }
 
-.appMain {
-    width: 100%;
-    max-width: min(80vw, 1280px);
-    margin: 0 auto;
-    padding: 28px 16px 48px;
-    flex: 1;
+.spatial-bg {
+  background:
+    radial-gradient(ellipse 90% 55% at 15% -5%, color-mix(in srgb, var(--color-forest) 10%, transparent), transparent),
+    radial-gradient(ellipse 70% 45% at 95% 5%, color-mix(in srgb, var(--color-forest) 7%, transparent), transparent),
+    radial-gradient(ellipse 50% 35% at 50% 100%, color-mix(in srgb, var(--color-forest) 5%, transparent), transparent),
+    var(--color-cream);
 }
 
-@media (max-width: 900px) {
-    body {
-        font-size: 16px;
-    }
-
-    .appMain {
-        max-width: 100vw;
-    }
+.spatial-panel {
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  backdrop-filter: blur(16px);
+  border-radius: 1.5rem;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--color-ink) 5%, transparent),
+    0 16px 48px -16px color-mix(in srgb, var(--color-forest) 20%, transparent);
 }
 
-a {
-    color: inherit;
+.spatial-panel-hover {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-a:visited {
-    color: inherit;
+.spatial-panel-hover:hover {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--color-forest) 35%, transparent);
+  box-shadow:
+    0 4px 8px color-mix(in srgb, var(--color-ink) 8%, transparent),
+    0 28px 56px -20px color-mix(in srgb, var(--color-forest) 30%, transparent);
 }
 
-a:hover {
-    text-decoration: underline;
+.spatial-elevated {
+  box-shadow:
+    0 4px 6px -2px color-mix(in srgb, var(--color-ink) 8%, transparent),
+    0 24px 56px -20px color-mix(in srgb, var(--color-forest) 22%, transparent);
+}
+
+.spatial-inset {
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-surface) 80%, transparent);
+}
+
+.spatial-glass {
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  backdrop-filter: blur(20px);
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-soft {
+  animation: float-soft 6s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-forest) 40%, transparent); }
+  70% { box-shadow: 0 0 0 14px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.face-scan-ring {
+  animation: pulse-ring 2s infinite;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-forest);
+  outline-offset: 2px;
 }

@@ -1,46 +1,37 @@
-import React from 'react'
-import "../css/privacy.css";
+import SpatialCard from '../components/ui/SpatialCard';
+import PageHero from '../components/ui/PageHero';
+import { bodyTextClass, dividerClass, headingClass, pageStackClass } from '../constants/theme';
+
+const sectionClass = `space-y-3 border-b ${dividerClass} pb-5`;
 
 export default function privacy() {
   return (
-    <>
-      <div className="legalPage">
-        <header>
-          <h1>Privacy Policy</h1>
-        </header>
-        <main>
-          <section>
-            <h2>Information We Collect</h2>
-            <p>We collect information that you voluntarily provide to us...</p>
+    <div className={pageStackClass}>
+      <PageHero eyebrow="Legal" title="Privacy Policy" description="How MyBlog handles account data, face profiles, and local session storage." />
+      <SpatialCard className={`mx-auto max-w-3xl p-8 sm:p-10 ${bodyTextClass}`}>
+        <main className="space-y-6">
+          <section className={sectionClass}>
+            <h2 className={`${headingClass} text-xl`}>Information We Collect</h2>
+            <p>We collect information that you voluntarily provide, including email, profile details, and optional face descriptors stored locally in your browser.</p>
           </section>
-          <section>
-            <h2>How We Use Your Information</h2>
-            <p>We use the information we collect in the following ways...</p>
+          <section className={sectionClass}>
+            <h2 className={`${headingClass} text-xl`}>Face Recognition Data</h2>
+            <p>Face descriptors are numeric embeddings generated in the browser. They never leave your device in this demo and are not uploaded to a server.</p>
           </section>
-          <section>
-            <h2>Information Sharing</h2>
-            <p>We may share your information with third parties...</p>
+          <section className={sectionClass}>
+            <h2 className={`${headingClass} text-xl`}>How We Use Your Information</h2>
+            <p>We use collected information to authenticate users, personalize the reading experience, and manage blog publishing permissions.</p>
           </section>
-          <section>
-            <h2>Your Choices</h2>
-            <p>You can manage your information and privacy preferences...</p>
+          <section className={sectionClass}>
+            <h2 className={`${headingClass} text-xl`}>Your Choices</h2>
+            <p>You can clear local storage at any time to remove accounts, sessions, and saved face profiles from this device.</p>
           </section>
-          <section>
-            <h2>Changes to This Privacy Policy</h2>
-            <p>We may update our Privacy Policy from time to time...</p>
-          </section>
-          <section>
-            <h2>Contact Us</h2>
-            <p>If you have any questions about this Privacy Policy, please contact us...</p>
-            <div className="close">
-              <button type="button" id="closebtn">close</button>
-            </div>
+          <section className="space-y-3">
+            <h2 className={`${headingClass} text-xl`}>Contact Us</h2>
+            <p>If you have questions about this Privacy Policy, contact us through the contact page.</p>
           </section>
         </main>
-        <footer>
-          <p>&copy; 2024 Your Company. All Rights Reserved.</p>
-        </footer>
-      </div>
-    </>
-  )
+      </SpatialCard>
+    </div>
+  );
 }

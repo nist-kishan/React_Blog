@@ -1,22 +1,44 @@
-import React from 'react'
-import aboutStyle from "../css/about.module.css"
+import SpatialCard from '../components/ui/SpatialCard';
+import PageHero from '../components/ui/PageHero';
+import { avatarClass, bodyTextClass, chipClass, eyebrowClass, headingClass, pageStackClass } from '../constants/theme';
 
 export default function About() {
   return (
-    <>
-    <div className={aboutStyle.container}>
-        <h1>About Us</h1>
-        <div className={aboutStyle.image}>
-            <center><div className={aboutStyle.photo}></div></center>
-            <p className={aboutStyle.name}>Owner : Kishan Raj</p>
-            <p>Qualification : Intermediated Passout From Hyderbad,Telangana India</p>
+    <div className={pageStackClass}>
+      <PageHero
+        eyebrow="About the platform"
+        title="Stories, learning, and community in one spatial workspace."
+        description="MyBlog is a React-powered reading and publishing experience with role-based access, Face API sign-in, and a calm four-color design system."
+      />
+
+      <SpatialCard className="mx-auto max-w-3xl p-8 sm:p-10">
+        <div className={`mb-8 text-center ${bodyTextClass}`}>
+          <div className={`mx-auto h-44 w-44 ${avatarClass} bg-[url('/images/mypic.JPG')] bg-cover bg-center`} />
+          <p className={`${headingClass} mt-5`}>Owner: Kishan Raj</p>
+          <p>Qualification: Intermediate passout from Hyderabad, Telangana, India</p>
         </div>
-        <div className={aboutStyle.content}>
-            <p>Welcome to MyBlog! We are passionate about providing you with the best content on a variety of topics. Whether you're interested in technology, travel, lifestyle, or food, we've got something for everyone.</p>
-            <p>Our team is dedicated to bringing you well-researched and engaging articles to keep you informed and entertained. We believe in the power of sharing knowledge and experiences, and we aim to build a community of like-minded individuals who are eager to learn and grow.</p>
-            <p>Thank you for visiting MyBlog. We hope you enjoy your time here and find our content valuable. If you have any questions or feedback, please feel free to reach out to us via our contact page.</p>
+        <div className={`space-y-5 ${bodyTextClass}`}>
+          <p>
+            Welcome to MyBlog. We share well-researched articles across technology, travel, lifestyle, and food —
+            designed for readers who want clarity without clutter.
+          </p>
+          <p>
+            This project demonstrates core React patterns: Context API, custom hooks, lazy routes, memoization,
+            reducers, protected routes, and browser-based face recognition with Face API.
+          </p>
+          <p>
+            Questions or feedback? Reach out through the contact page — we would love to hear from you.
+          </p>
         </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {['Context', 'Face API', 'Spatial UI'].map((item) => (
+            <div key={item} className={`${chipClass} text-center`}>
+              <p className={`${eyebrowClass} mb-1`}>React</p>
+              <p className={headingClass}>{item}</p>
+            </div>
+          ))}
+        </div>
+      </SpatialCard>
     </div>
-    </>
-  )
+  );
 }
